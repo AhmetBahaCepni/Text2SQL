@@ -1,0 +1,1202 @@
+[
+    {
+        "id": 1,
+        "instruction": "Find active users who are older than 30.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age > 30;"
+    },
+    {
+        "id": 2,
+        "instruction": "List users who are either under 20 or inactive.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age < 20 OR active = 0;"
+    },
+    {
+        "id": 3,
+        "instruction": "Find users named 'Alice Thompson' or 'Bob Richardson'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE name = 'Alice Thompson' OR name = 'Bob Richardson';"
+    },
+    {
+        "id": 4,
+        "instruction": "Find products in 'Peripherals' that cost over 50 and are in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Peripherals' AND price > 50 AND in_stock = 1;"
+    },
+    {
+        "id": 5,
+        "instruction": "Show products that are in 'Audio' or 'Video' categories.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Audio' OR category = 'Video';"
+    },
+    {
+        "id": 6,
+        "instruction": "Find employees in 'Engineering' with salary over 100000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Engineering' AND salary > 100000;"
+    },
+    {
+        "id": 7,
+        "instruction": "List customers from 'USA' who are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'USA' AND verified = 1;"
+    },
+    {
+        "id": 8,
+        "instruction": "Find tickets that are 'Open' and have 'Critical' priority.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';"
+    },
+    {
+        "id": 9,
+        "instruction": "Show orders with total over 1000 or status is 'Shipped'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total > 1000 OR status = 'Shipped';"
+    },
+    {
+        "id": 10,
+        "instruction": "Find employees who are full time and in 'Sales'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Sales';"
+    },
+    {
+        "id": 11,
+        "instruction": "Get users with 'admin@example.com' email who are also active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE email = 'admin@example.com' AND active = 1;"
+    },
+    {
+        "id": 12,
+        "instruction": "Find products that are not in stock or price is below 10.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE in_stock = 0 OR price < 10;"
+    },
+    {
+        "id": 13,
+        "instruction": "List verified customers from 'Japan' or 'Germany'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' OR country = 'Germany';"
+    },
+    {
+        "id": 14,
+        "instruction": "Show tickets that are 'Closed' and assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Closed' AND assigned = 1;"
+    },
+    {
+        "id": 15,
+        "instruction": "Find users aged over 20 and under 40 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age > 20 AND age < 40 AND active = 1;"
+    },
+    {
+        "id": 16,
+        "instruction": "Get products with price over 100 that are in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE price > 100 AND in_stock = 1;"
+    },
+    {
+        "id": 17,
+        "instruction": "Find orders that are 'Pending' and total is less than 50.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Pending' AND total < 50;"
+    },
+    {
+        "id": 18,
+        "instruction": "List employees who are not full time and work in 'Research'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 0 AND department = 'Research';"
+    },
+    {
+        "id": 19,
+        "instruction": "Show customers from 'Canada' who are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Canada' AND verified = 1;"
+    },
+    {
+        "id": 20,
+        "instruction": "Find tickets with 'High' priority that are 'Open'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE priority = 'High' AND status = 'Open';"
+    },
+    {
+        "id": 21,
+        "instruction": "Select users who are active and older than 50.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age > 50;"
+    },
+    {
+        "id": 22,
+        "instruction": "Get products that are not 'Peripherals' and cost less than 20.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category != 'Peripherals' AND price < 20;"
+    },
+    {
+        "id": 23,
+        "instruction": "Find employees in 'Sales' with salary over 30000 and under 60000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Sales' AND salary > 30000 AND salary < 60000;"
+    },
+    {
+        "id": 24,
+        "instruction": "List customers who are verified or country is 'USA'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 OR country = 'USA';"
+    },
+    {
+        "id": 25,
+        "instruction": "Find tickets with 'Low' priority that are not assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE priority = 'Low' AND assigned = 0;"
+    },
+    {
+        "id": 26,
+        "instruction": "Show users who are inactive and have 'user@gmail.com' address.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 0 AND email = 'user@gmail.com';"
+    },
+    {
+        "id": 27,
+        "instruction": "Find products in 'Audio' with price > 200 and in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Audio' AND price > 200 AND in_stock = 1;"
+    },
+    {
+        "id": 28,
+        "instruction": "List orders that are 'Shipped' and total is over 100.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 100;"
+    },
+    {
+        "id": 29,
+        "instruction": "Find employees in 'Legal' or 'Compliance' departments.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Legal' OR department = 'Compliance';"
+    },
+    {
+        "id": 30,
+        "instruction": "Select customers who are not from 'USA' and are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country != 'USA' AND verified = 1;"
+    },
+    {
+        "id": 31,
+        "instruction": "Find tickets that are 'Escalated' and are not assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Escalated' AND assigned = 0;"
+    },
+    {
+        "id": 32,
+        "instruction": "List users named 'John Doe' who are active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE name = 'John Doe' AND active = 1;"
+    },
+    {
+        "id": 33,
+        "instruction": "Find products with price < 50 and in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE price < 50 AND in_stock = 1;"
+    },
+    {
+        "id": 34,
+        "instruction": "Show employees with salary < 40000 and full time.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE salary < 40000 AND full_time = 1;"
+    },
+    {
+        "id": 35,
+        "instruction": "Find customers from 'Spain' or 'Italy' who are not verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Spain' OR country = 'Italy' AND verified = 0;"
+    },
+    {
+        "id": 36,
+        "instruction": "List orders with total over 50 and under 150 that are 'Processing'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total > 50 AND total < 150 AND status = 'Processing';"
+    },
+    {
+        "id": 37,
+        "instruction": "Find active users who are not from 'USA'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email = 'nonusa@example.com';"
+    },
+    {
+        "id": 38,
+        "instruction": "Select tickets that are 'Open' and not 'High' priority.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority != 'High';"
+    },
+    {
+        "id": 39,
+        "instruction": "Find products in stock that are not in 'Peripherals' and price > 100.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE in_stock = 1 AND category != 'Peripherals' AND price > 100;"
+    },
+    {
+        "id": 40,
+        "instruction": "Show employees in 'HR' with salary > 60000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'HR' AND salary > 60000;"
+    },
+    {
+        "id": 41,
+        "instruction": "Find active users who are exactly 25 years old.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age = 25;"
+    },
+    {
+        "id": 42,
+        "instruction": "List products in 'Cables' that are in stock and cost more than 5.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Cables' AND in_stock = 1 AND price > 5;"
+    },
+    {
+        "id": 43,
+        "instruction": "Show orders that are not 'Cancelled' and have total > 200.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status != 'Cancelled' AND total > 200;"
+    },
+    {
+        "id": 44,
+        "instruction": "Find customers in 'Germany' who are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Germany' AND verified = 1;"
+    },
+    {
+        "id": 45,
+        "instruction": "List tickets that are 'Open' with 'Critical' priority.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';"
+    },
+    {
+        "id": 46,
+        "instruction": "Show employees who are full time and not in 'Sales' with salary > 50000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND department != 'Sales' AND salary > 50000;"
+    },
+    {
+        "id": 47,
+        "instruction": "Find users under 25 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age < 25 AND active = 1;"
+    },
+    {
+        "id": 48,
+        "instruction": "List products that are 'Gaming' category or price > 500.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Gaming' OR price > 500;"
+    },
+    {
+        "id": 49,
+        "instruction": "Show orders with total exactly 100 or 200.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total = 100 OR total = 200;"
+    },
+    {
+        "id": 50,
+        "instruction": "Find verified customers from 'UK' or 'Ireland'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'UK' OR country = 'Ireland';"
+    },
+    {
+        "id": 51,
+        "instruction": "List tickets that are assigned but not 'Resolved'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE assigned = 1 AND status != 'Resolved';"
+    },
+    {
+        "id": 52,
+        "instruction": "Show users with name 'Aaron'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE name = 'Aaron';"
+    },
+    {
+        "id": 53,
+        "instruction": "Find products that are not in stock and price is over 50 and under 100.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE in_stock = 0 AND price > 50 AND price < 100;"
+    },
+    {
+        "id": 54,
+        "instruction": "List employees in 'IT' with salary > 80000 and not full time.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'IT' AND salary > 80000 AND full_time = 0;"
+    },
+    {
+        "id": 55,
+        "instruction": "Show customers from 'France' who are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;"
+    },
+    {
+        "id": 56,
+        "instruction": "Find tickets with 'Low' priority that are 'Resolved'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE priority = 'Low' AND status = 'Resolved';"
+    },
+    {
+        "id": 57,
+        "instruction": "List active users who are not 'Alice'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND name != 'Alice';"
+    },
+    {
+        "id": 58,
+        "instruction": "Show products in 'Office' with price < 30.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Office' AND price < 30;"
+    },
+    {
+        "id": 59,
+        "instruction": "Find orders that are 'Shipped' and total > 500.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 500;"
+    },
+    {
+        "id": 60,
+        "instruction": "List employees who are full time and department is 'Research'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Research';"
+    },
+    {
+        "id": 61,
+        "instruction": "Find customers with email 'support@company.com'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE email = 'support@company.com';"
+    },
+    {
+        "id": 62,
+        "instruction": "Show tickets that are not 'Closed' and priority is 'Critical'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status != 'Closed' AND priority = 'Critical';"
+    },
+    {
+        "id": 63,
+        "instruction": "Find users over 40 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age > 40 AND active = 1;"
+    },
+    {
+        "id": 64,
+        "instruction": "List products in stock with category 'Electronics'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE in_stock = 1 AND category = 'Electronics';"
+    },
+    {
+        "id": 65,
+        "instruction": "Show employees with salary over 50000 and under 70000 in 'Marketing'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE salary > 50000 AND salary < 70000 AND department = 'Marketing';"
+    },
+    {
+        "id": 66,
+        "instruction": "Find verified customers from 'Japan' with name 'Yuki'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' AND name = 'Yuki';"
+    },
+    {
+        "id": 67,
+        "instruction": "List tickets that are 'Open' and priority is 'Low'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Low';"
+    },
+    {
+        "id": 68,
+        "instruction": "Show users who are active and have 'example' email and age < 30.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email = 'example' AND age < 30;"
+    },
+    {
+        "id": 69,
+        "instruction": "Find products with price over 1000 or price under 10.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE price > 1000 OR price < 10;"
+    },
+    {
+        "id": 70,
+        "instruction": "List orders with status 'Shipped' and total > 100.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 100;"
+    },
+    {
+        "id": 71,
+        "instruction": "Show employees who are not in 'Management' and earn over 100000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department != 'Management' AND salary > 100000;"
+    },
+    {
+        "id": 72,
+        "instruction": "Find customers in 'France' who are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;"
+    },
+    {
+        "id": 73,
+        "instruction": "List tickets that are 'In Progress' and assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'In Progress' AND assigned = 1;"
+    },
+    {
+        "id": 74,
+        "instruction": "Show users who are active and age is 21.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age = 21;"
+    },
+    {
+        "id": 75,
+        "instruction": "Find products in 'Networking' that are in stock or cost > 200.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Networking' AND in_stock = 1 OR price > 200;"
+    },
+    {
+        "id": 76,
+        "instruction": "List employees who are full time and in 'Security'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Security';"
+    },
+    {
+        "id": 77,
+        "instruction": "Show customers who are verified or from 'Mexico'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 OR country = 'Mexico';"
+    },
+    {
+        "id": 78,
+        "instruction": "Find tickets that are 'Open' and not assigned and priority is 'Critical'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND assigned = 0 AND priority = 'Critical';"
+    },
+    {
+        "id": 79,
+        "instruction": "List users who are active and email is 'test@test.com'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email = 'test@test.com';"
+    },
+    {
+        "id": 80,
+        "instruction": "Show products in 'Audio' that are not in stock and cost more than 50.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Audio' AND in_stock = 0 AND price > 50;"
+    },
+    {
+        "id": 81,
+        "instruction": "Find employees with salary over 120000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE salary > 120000;"
+    },
+    {
+        "id": 82,
+        "instruction": "List verified customers from 'Spain'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'Spain';"
+    },
+    {
+        "id": 83,
+        "instruction": "Show tickets that are 'Resolved'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Resolved';"
+    },
+    {
+        "id": 84,
+        "instruction": "Find active users named 'Diana'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND name = 'Diana';"
+    },
+    {
+        "id": 85,
+        "instruction": "List products in 'Display' category that cost less than 500 and are in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Display' AND price < 500 AND in_stock = 1;"
+    },
+    {
+        "id": 86,
+        "instruction": "Show orders that are 'Processing' or total is less than 50.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Processing' OR total < 50;"
+    },
+    {
+        "id": 87,
+        "instruction": "Find employees who are not full time and department is 'Media'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 0 AND department = 'Media';"
+    },
+    {
+        "id": 88,
+        "instruction": "List verified customers whose names are 'Santana'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND name = 'Santana';"
+    },
+    {
+        "id": 89,
+        "instruction": "Show tickets with priority 'High' that are assigned to someone.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE priority = 'High' AND assigned = 1;"
+    },
+    {
+        "id": 90,
+        "instruction": "Find users over 18 and under 25.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age > 18 AND age < 25;"
+    },
+    {
+        "id": 91,
+        "instruction": "List products that are in 'Peripherals' and price < 100.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Peripherals' AND price < 100;"
+    },
+    {
+        "id": 92,
+        "instruction": "Show employees in 'Operations' or salary > 150000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Operations' OR salary > 150000;"
+    },
+    {
+        "id": 93,
+        "instruction": "Find customers in 'Russia' who are not verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Russia' AND verified = 0;"
+    },
+    {
+        "id": 94,
+        "instruction": "List tickets that are 'Escalated' and priority is not 'Low'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Escalated' AND priority != 'Low';"
+    },
+    {
+        "id": 95,
+        "instruction": "Show users who are active and email is 'admin'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email = 'admin';"
+    },
+    {
+        "id": 96,
+        "instruction": "Find products with price over 10 and under 20 that are not in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE price > 10 AND price < 20 AND in_stock = 0;"
+    },
+    {
+        "id": 97,
+        "instruction": "List orders that are 'Pending'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Pending';"
+    },
+    {
+        "id": 98,
+        "instruction": "Show employees who are full time and salary < 50000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND salary < 50000;"
+    },
+    {
+        "id": 99,
+        "instruction": "Find customers who are verified and from 'UAE'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'UAE';"
+    },
+    {
+        "id": 100,
+        "instruction": "List tickets that are 'On Hold' and priority is 'Medium'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'On Hold' AND priority = 'Medium';"
+    },
+    {
+        "id": 101,
+        "instruction": "Find active users who have no email registered.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email IS NULL;"
+    },
+    {
+        "id": 102,
+        "instruction": "List products in 'Cables' with price < 15.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Cables' AND price < 15;"
+    },
+    {
+        "id": 103,
+        "instruction": "Show orders with total > 100 and status 'Pending'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total > 100 AND status = 'Pending';"
+    },
+    {
+        "id": 104,
+        "instruction": "Find customers whose name is 'Thompson' and are verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE name = 'Thompson' AND verified = 1;"
+    },
+    {
+        "id": 105,
+        "instruction": "List tickets with priority 'Critical' that are unassigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE priority = 'Critical' AND assigned = 0;"
+    },
+    {
+        "id": 106,
+        "instruction": "Show employees in 'Engineering' who are not full time.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Engineering' AND full_time = 0;"
+    },
+    {
+        "id": 107,
+        "instruction": "Find users with age > 25 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age > 25 AND active = 1;"
+    },
+    {
+        "id": 108,
+        "instruction": "List products that are 'Mechanical Keyboard'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE name = 'Mechanical Keyboard';"
+    },
+    {
+        "id": 109,
+        "instruction": "Show orders with total over 1000 or status is 'Cancelled'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total > 1000 OR status = 'Cancelled';"
+    },
+    {
+        "id": 110,
+        "instruction": "Find customers in 'Spain' with verified status.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Spain' AND verified = 1;"
+    },
+    {
+        "id": 111,
+        "instruction": "List tickets that are 'Closed' and priority was 'High'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Closed' AND priority = 'High';"
+    },
+    {
+        "id": 112,
+        "instruction": "Show active users with age over 30 and under 40.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age > 30 AND age < 40;"
+    },
+    {
+        "id": 113,
+        "instruction": "Find products in 'Display' category that are out of stock and price > 400.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Display' AND in_stock = 0 AND price > 400;"
+    },
+    {
+        "id": 114,
+        "instruction": "List employees earning over 100k in 'Research'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE salary > 100000 AND department = 'Research';"
+    },
+    {
+        "id": 115,
+        "instruction": "Show customers in 'France' with verified status.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;"
+    },
+    {
+        "id": 116,
+        "instruction": "Find tickets that are 'Open' and priority is 'Critical'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';"
+    },
+    {
+        "id": 117,
+        "instruction": "List users who are exactly 20.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age = 20;"
+    },
+    {
+        "id": 118,
+        "instruction": "Show products that are in 'Audio' and price is not 300.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Audio' AND price != 300;"
+    },
+    {
+        "id": 119,
+        "instruction": "Find orders that are 'Shipped' with total > 0.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 0;"
+    },
+    {
+        "id": 120,
+        "instruction": "List employees who are not in 'Security' and earn more than 100000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department != 'Security' AND salary > 100000;"
+    },
+    {
+        "id": 121,
+        "instruction": "Show customers from 'Japan' who are not verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE country = 'Japan' AND verified = 0;"
+    },
+    {
+        "id": 122,
+        "instruction": "Find tickets that are 'In Progress' and priority is 'Medium'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'In Progress' AND priority = 'Medium';"
+    },
+    {
+        "id": 123,
+        "instruction": "List active users with 'Thompson' in their name.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND name = 'Thompson';"
+    },
+    {
+        "id": 124,
+        "instruction": "Show products in 'Peripherals' with price over 80 and under 130.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Peripherals' AND price > 80 AND price < 130;"
+    },
+    {
+        "id": 125,
+        "instruction": "Find employees in 'Defense' with salary < 100000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Defense' AND salary < 100000;"
+    },
+    {
+        "id": 126,
+        "instruction": "List verified customers from 'Italy' named 'Luca Rossi'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'Italy' AND name = 'Luca Rossi';"
+    },
+    {
+        "id": 127,
+        "instruction": "Show tickets that are not 'Escalated' and not assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status != 'Escalated' AND assigned = 0;"
+    },
+    {
+        "id": 128,
+        "instruction": "Find users with age > 50 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE age > 50 AND active = 1;"
+    },
+    {
+        "id": 129,
+        "instruction": "List products in stock that are not in 'Audio'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE in_stock = 1 AND category != 'Audio';"
+    },
+    {
+        "id": 130,
+        "instruction": "Show orders with total < 50 and status is 'Cancelled'.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE total < 50 AND status = 'Cancelled';"
+    },
+    {
+        "id": 131,
+        "instruction": "Find employees in 'Media' with salary exactly 45000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Media' AND salary = 45000;"
+    },
+    {
+        "id": 132,
+        "instruction": "List customers who are verified and country is 'UK'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'UK';"
+    },
+    {
+        "id": 133,
+        "instruction": "Show tickets that are 'Open' and priority is 'Critical'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';"
+    },
+    {
+        "id": 134,
+        "instruction": "Find active users who are under 30.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age < 30;"
+    },
+    {
+        "id": 135,
+        "instruction": "List products in 'Storage' that are out of stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Storage' AND in_stock = 0;"
+    },
+    {
+        "id": 136,
+        "instruction": "Show employees with salary over 80000 and under 100000 in 'Operations'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE salary > 80000 AND salary < 100000 AND department = 'Operations';"
+    },
+    {
+        "id": 137,
+        "instruction": "Find customers who are not verified and from 'Germany'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 0 AND country = 'Germany';"
+    },
+    {
+        "id": 138,
+        "instruction": "List tickets that are assigned and status is 'Resolved'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE assigned = 1 AND status = 'Resolved';"
+    },
+    {
+        "id": 139,
+        "instruction": "Show users named 'Charlie Davis' who are inactive.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE name = 'Charlie Davis' AND active = 0;"
+    },
+    {
+        "id": 140,
+        "instruction": "Find products in 'Display' with price > 300.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE category = 'Display' AND price > 300;"
+    },
+    {
+        "id": 141,
+        "instruction": "List orders with status 'Delivered' and total > 50.",
+        "context": "Table orders(id, total, status)",
+        "response": "SELECT * FROM orders WHERE status = 'Delivered' AND total > 50;"
+    },
+    {
+        "id": 142,
+        "instruction": "Show employees who are full time and department is 'Engineering' and salary < 150000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Engineering' AND salary < 150000;"
+    },
+    {
+        "id": 143,
+        "instruction": "Find customers with 'design.it' email.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE email = 'design.it';"
+    },
+    {
+        "id": 144,
+        "instruction": "List tickets that are 'Open' and priority is 'High'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'High';"
+    },
+    {
+        "id": 145,
+        "instruction": "Show users who are active and age < 20.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND age < 20;"
+    },
+    {
+        "id": 146,
+        "instruction": "Find products with price over 0 and under 50 and in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "SELECT * FROM products WHERE price > 0 AND price < 50 AND in_stock = 1;"
+    },
+    {
+        "id": 147,
+        "instruction": "List employees in 'Management' who are not named 'Bruce Wayne'.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "SELECT * FROM employees WHERE department = 'Management' AND name != 'Bruce Wayne';"
+    },
+    {
+        "id": 148,
+        "instruction": "Show customers who are verified and country is 'Russia'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "SELECT * FROM customers WHERE verified = 1 AND country = 'Russia';"
+    },
+    {
+        "id": 149,
+        "instruction": "Find tickets that are 'In Progress' and assigned and priority is 'High'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "SELECT * FROM tickets WHERE status = 'In Progress' AND assigned = 1 AND priority = 'High';"
+    },
+    {
+        "id": 150,
+        "instruction": "List active users with email ending in '@example.com'.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "SELECT * FROM users WHERE active = 1 AND email = '@example.com';"
+    },
+    {
+        "id": 151,
+        "instruction": "Add a user named 'Kevin Flynn' aged 35.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Kevin Flynn', 'flynn@encom.com', 35, 1);"
+    },
+    {
+        "id": 152,
+        "instruction": "Register a new product 'Mechanical Keyboard' for 80 dollars.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Mechanical Keyboard', 80.0, 'Peripherals', 1);"
+    },
+    {
+        "id": 153,
+        "instruction": "Create an order with total 500 and status 'Pending'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (500.0, 'Pending');"
+    },
+    {
+        "id": 154,
+        "instruction": "Insert a verified customer 'Sarah Jane' from 'United Kingdom'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Sarah Jane', 'sarah@uk.co', 'United Kingdom', 1);"
+    },
+    {
+        "id": 155,
+        "instruction": "Add a new 'Critical' ticket that is currently 'Open'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Open', 'Critical', 0);"
+    },
+    {
+        "id": 156,
+        "instruction": "Add employee 'Arthur Dent' to 'Engineering' with salary 60000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Arthur Dent', 'Engineering', 60000, 1);"
+    },
+    {
+        "id": 157,
+        "instruction": "Insert a product 'Desk Lamp' in 'Furniture' priced at 25.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Desk Lamp', 25.0, 'Furniture', 1);"
+    },
+    {
+        "id": 158,
+        "instruction": "Add a user 'Zaphod Beeblebrox' who is currently inactive.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Zaphod Beeblebrox', 'president@galaxy.gov', 200, 0);"
+    },
+    {
+        "id": 159,
+        "instruction": "Record an order for 12.50 as 'Delivered'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (12.50, 'Delivered');"
+    },
+    {
+        "id": 160,
+        "instruction": "Add a 'Resolved' ticket with 'Low' priority.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Resolved', 'Low', 1);"
+    },
+    {
+        "id": 161,
+        "instruction": "Insert employee 'Ford Prefect' in 'Research' earning 42000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Ford Prefect', 'Research', 42000, 1);"
+    },
+    {
+        "id": 162,
+        "instruction": "Register user 'Trillian Astra' aged 28 as active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Trillian Astra', 'trillian@galaxy.gov', 28, 1);"
+    },
+    {
+        "id": 163,
+        "instruction": "Add a product 'Towel' for 5 in 'Travel' and mark as in stock.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Towel', 5.0, 'Travel', 1);"
+    },
+    {
+        "id": 164,
+        "instruction": "Insert customer 'Marvin' from 'Sirius' as verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Marvin', 'marvin@sad.com', 'Sirius', 1);"
+    },
+    {
+        "id": 165,
+        "instruction": "Add a high priority ticket labeled 'Escalated'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Escalated', 'High', 1);"
+    },
+    {
+        "id": 166,
+        "instruction": "Record an order totaling 1200 as 'Shipped'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (1200.0, 'Shipped');"
+    },
+    {
+        "id": 167,
+        "instruction": "Add employee 'Tricia McMillan' to 'Media' with salary 50000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Tricia McMillan', 'Media', 50000, 1);"
+    },
+    {
+        "id": 168,
+        "instruction": "Insert product 'Babel Fish' for 0 in 'Bio'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Babel Fish', 0.0, 'Bio', 1);"
+    },
+    {
+        "id": 169,
+        "instruction": "Add user 'Random Dent' aged 19 as inactive.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Random Dent', 'random@earth.com', 19, 0);"
+    },
+    {
+        "id": 170,
+        "instruction": "Register customer 'Slartibartfast' from 'Magrathea'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Slartibartfast', 'coastlines@planet.com', 'Magrathea', 1);"
+    },
+    {
+        "id": 171,
+        "instruction": "Add a 'Closed' ticket with 'Low' priority and assigned.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Closed', 'Low', 1);"
+    },
+    {
+        "id": 172,
+        "instruction": "Insert employee 'Benjy Mouse' in 'Sales' earning 30000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Benjy Mouse', 'Sales', 30000, 1);"
+    },
+    {
+        "id": 173,
+        "instruction": "Add product 'Nutri-Matic' for 1500 in 'Appliance'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Nutri-Matic', 1500.0, 'Appliance', 1);"
+    },
+    {
+        "id": 174,
+        "instruction": "Record a 'Processing' order for 99.99.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (99.99, 'Processing');"
+    },
+    {
+        "id": 175,
+        "instruction": "Add user 'Fenchurch' aged 24 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Fenchurch', 'fenchurch@earth.com', 24, 1);"
+    },
+    {
+        "id": 176,
+        "instruction": "Insert customer 'Vroomfondel' from 'Vogsphere'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Vroomfondel', 'philosophy@vogon.com', 'Vogsphere', 0);"
+    },
+    {
+        "id": 177,
+        "instruction": "Add employee 'Majikthise' in 'Legal' with salary 85000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Majikthise', 'Legal', 85000, 1);"
+    },
+    {
+        "id": 178,
+        "instruction": "Add product 'Electronic Thumb' for 250 in 'Gadget'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Electronic Thumb', 250.0, 'Gadget', 1);"
+    },
+    {
+        "id": 179,
+        "instruction": "Insert a 'Critical' ticket with status 'In Progress'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('In Progress', 'Critical', 1);"
+    },
+    {
+        "id": 180,
+        "instruction": "Register user 'Deep Thought' aged 7500000 as inactive.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Deep Thought', 'answer@42.com', 7500000, 0);"
+    },
+    {
+        "id": 181,
+        "instruction": "Add customer 'Loonquawl' from 'Krikkit'.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Loonquawl', 'loon@krikkit.com', 'Krikkit', 1);"
+    },
+    {
+        "id": 182,
+        "instruction": "Record an order of 42.42 as 'Delivered'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (42.42, 'Delivered');"
+    },
+    {
+        "id": 183,
+        "instruction": "Add employee 'Phouchg' to 'Administration' earning 45000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Phouchg', 'Administration', 45000, 1);"
+    },
+    {
+        "id": 184,
+        "instruction": "Insert product 'Heart of Gold' for 999999 in 'Ship'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Heart of Gold', 999999.0, 'Ship', 1);"
+    },
+    {
+        "id": 185,
+        "instruction": "Add user 'Eddie' (Computer) aged 100 as active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Eddie', 'eddie@ship.com', 100, 1);"
+    },
+    {
+        "id": 186,
+        "instruction": "Insert customer 'Gag Halfrunt' from 'Psych' as verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Gag Halfrunt', 'gag@psych.com', 'Psych', 1);"
+    },
+    {
+        "id": 187,
+        "instruction": "Add a 'Medium' priority ticket currently 'On Hold'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('On Hold', 'Medium', 1);"
+    },
+    {
+        "id": 188,
+        "instruction": "Record an order totaling 0 as 'Cancelled'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (0.0, 'Cancelled');"
+    },
+    {
+        "id": 189,
+        "instruction": "Add employee 'Roosta' to 'Logistics' earning 38000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Roosta', 'Logistics', 38000, 1);"
+    },
+    {
+        "id": 190,
+        "instruction": "Insert product 'Snooze-In-Can' for 15 in 'Pharma'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Snooze-In-Can', 15.0, 'Pharma', 1);"
+    },
+    {
+        "id": 191,
+        "instruction": "Add user 'Vogon Jeltz' aged 50 as active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Vogon Jeltz', 'poet@vogon.com', 50, 1);"
+    },
+    {
+        "id": 192,
+        "instruction": "Insert customer 'Agrajag' from 'Rebirth' as verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Agrajag', 'again@eternity.com', 'Rebirth', 1);"
+    },
+    {
+        "id": 193,
+        "instruction": "Add a 'Low' priority ticket with status 'Resolved'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Resolved', 'Low', 1);"
+    },
+    {
+        "id": 194,
+        "instruction": "Record an order totaling 88.88 as 'Shipped'.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (88.88, 'Shipped');"
+    },
+    {
+        "id": 195,
+        "instruction": "Add employee 'Humma Kavula' in 'Religion' earning 120000.",
+        "context": "Table employees(id, name, department, salary, full_time)",
+        "response": "INSERT INTO employees (name, department, salary, full_time) VALUES ('Humma Kavula', 'Religion', 120000, 1);"
+    },
+    {
+        "id": 196,
+        "instruction": "Insert product 'Pan Galactic Gargle Blaster' for 10 in 'Beverage'.",
+        "context": "Table products(id, name, price, category, in_stock)",
+        "response": "INSERT INTO products (name, price, category, in_stock) VALUES ('Pan Galactic Gargle Blaster', 10.0, 'Beverage', 1);"
+    },
+    {
+        "id": 197,
+        "instruction": "Add user 'Lunkwill' aged 30 and active.",
+        "context": "Table users(id, name, email, age, active)",
+        "response": "INSERT INTO users (name, email, age, active) VALUES ('Lunkwill', 'lunk@42.com', 30, 1);"
+    },
+    {
+        "id": 198,
+        "instruction": "Insert customer 'Fook' from 'Reason' as verified.",
+        "context": "Table customers(id, name, email, country, verified)",
+        "response": "INSERT INTO customers (name, email, country, verified) VALUES ('Fook', 'fook@42.com', 'Reason', 1);"
+    },
+    {
+        "id": 199,
+        "instruction": "Add a 'Critical' priority ticket currently 'Escalated'.",
+        "context": "Table tickets(id, status, priority, assigned)",
+        "response": "INSERT INTO tickets (status, priority, assigned) VALUES ('Escalated', 'Critical', 1);"
+    },
+    {
+        "id": 200,
+        "instruction": "Record a 'Delivered' order for 500.",
+        "context": "Table orders(id, total, status)",
+        "response": "INSERT INTO orders (total, status) VALUES (500.0, 'Delivered');"
+    }
+]

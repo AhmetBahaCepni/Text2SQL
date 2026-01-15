@@ -1,0 +1,771 @@
+{
+  "timestamp": "2026-01-15T10:51:31.452416",
+  "summary": {
+    "total": 200,
+    "exact_match": 11,
+    "order_difference": 37,
+    "order_and_bool_format": 0,
+    "other_partial": 143,
+    "failed": 9,
+    "semantic_correct": 48,
+    "semantic_correct_pct": 24.0
+  },
+  "order_difference_cases": [
+    {
+      "id": 1,
+      "instruction": "Find active users who are older than 30.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age > 30;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age > 30;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 10,
+      "instruction": "Find employees who are full time and in 'Sales'.",
+      "expected": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Sales';",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND department = 'Sales';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 12,
+      "instruction": "Find products that are not in stock or price is below 10.",
+      "expected": "SELECT * FROM products WHERE in_stock = 0 OR price < 10;",
+      "generated": "SELECT * FROM products WHERE in_stock = FALSE OR price < 10;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 16,
+      "instruction": "Get products with price over 100 that are in stock.",
+      "expected": "SELECT * FROM products WHERE price > 100 AND in_stock = 1;",
+      "generated": "SELECT * FROM products WHERE price > 100 AND in_stock = TRUE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 18,
+      "instruction": "List employees who are not full time and work in 'Research'.",
+      "expected": "SELECT * FROM employees WHERE full_time = 0 AND department = 'Research';",
+      "generated": "SELECT * FROM employees WHERE full_time = FALSE AND department = 'Research';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 21,
+      "instruction": "Select users who are active and older than 50.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age > 50;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age > 50;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 33,
+      "instruction": "Find products with price < 50 and in stock.",
+      "expected": "SELECT * FROM products WHERE price < 50 AND in_stock = 1;",
+      "generated": "SELECT * FROM products WHERE price < 50 AND in_stock = TRUE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 34,
+      "instruction": "Show employees with salary < 40000 and full time.",
+      "expected": "SELECT * FROM employees WHERE salary < 40000 AND full_time = 1;",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND salary < 40000;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 44,
+      "instruction": "Find customers in 'Germany' who are verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'Germany' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'Germany';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 47,
+      "instruction": "Find users under 25 and active.",
+      "expected": "SELECT * FROM users WHERE age < 25 AND active = 1;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age < 25;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 51,
+      "instruction": "List tickets that are assigned but not 'Resolved'.",
+      "expected": "SELECT * FROM tickets WHERE assigned = 1 AND status != 'Resolved';",
+      "generated": "SELECT * FROM tickets WHERE assigned = TRUE AND status != 'Resolved';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 60,
+      "instruction": "List employees who are full time and department is 'Research'.",
+      "expected": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Research';",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND department = 'Research';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 63,
+      "instruction": "Find users over 40 and active.",
+      "expected": "SELECT * FROM users WHERE age > 40 AND active = 1;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age > 40;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 64,
+      "instruction": "List products in stock with category 'Electronics'.",
+      "expected": "SELECT * FROM products WHERE in_stock = 1 AND category = 'Electronics';",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND category = 'Electronics';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 72,
+      "instruction": "Find customers in 'France' who are verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'France';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 74,
+      "instruction": "Show users who are active and age is 21.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age = 21;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age = 21;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 76,
+      "instruction": "List employees who are full time and in 'Security'.",
+      "expected": "SELECT * FROM employees WHERE full_time = 1 AND department = 'Security';",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND department = 'Security';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 77,
+      "instruction": "Show customers who are verified or from 'Mexico'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 OR country = 'Mexico';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE OR country = 'Mexico';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 79,
+      "instruction": "List users who are active and email is 'test@test.com'.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND email = 'test@test.com';",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND email = 'test@test.com';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 82,
+      "instruction": "List verified customers from 'Spain'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Spain';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'Spain';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 84,
+      "instruction": "Find active users named 'Diana'.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND name = 'Diana';",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND name = 'Diana';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 87,
+      "instruction": "Find employees who are not full time and department is 'Media'.",
+      "expected": "SELECT * FROM employees WHERE full_time = 0 AND department = 'Media';",
+      "generated": "SELECT * FROM employees WHERE full_time = FALSE AND department = 'Media';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 95,
+      "instruction": "Show users who are active and email is 'admin'.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND email = 'admin';",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND email = 'admin';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 96,
+      "instruction": "Find products with price over 10 and under 20 that are not in stock.",
+      "expected": "SELECT * FROM products WHERE price > 10 AND price < 20 AND in_stock = 0;",
+      "generated": "SELECT * FROM products WHERE price > 10 AND price < 20 AND in_stock = FALSE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 98,
+      "instruction": "Show employees who are full time and salary < 50000.",
+      "expected": "SELECT * FROM employees WHERE full_time = 1 AND salary < 50000;",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND salary < 50000;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 99,
+      "instruction": "Find customers who are verified and from 'UAE'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'UAE';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'UAE';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 101,
+      "instruction": "Find active users who have no email registered.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND email IS NULL;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND email IS NULL;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 107,
+      "instruction": "Find users with age > 25 and active.",
+      "expected": "SELECT * FROM users WHERE age > 25 AND active = 1;",
+      "generated": "SELECT * FROM users WHERE age > 25 AND active = TRUE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 112,
+      "instruction": "Show active users with age over 30 and under 40.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age > 30 AND age < 40;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age > 30 AND age < 40;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 115,
+      "instruction": "Show customers in 'France' with verified status.",
+      "expected": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'France';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 128,
+      "instruction": "Find users with age > 50 and active.",
+      "expected": "SELECT * FROM users WHERE age > 50 AND active = 1;",
+      "generated": "SELECT * FROM users WHERE age > 50 AND active = TRUE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 132,
+      "instruction": "List customers who are verified and country is 'UK'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'UK';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'UK';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 134,
+      "instruction": "Find active users who are under 30.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age < 30;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age < 30;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 138,
+      "instruction": "List tickets that are assigned and status is 'Resolved'.",
+      "expected": "SELECT * FROM tickets WHERE assigned = 1 AND status = 'Resolved';",
+      "generated": "SELECT * FROM tickets WHERE assigned = TRUE AND status = 'Resolved';",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 145,
+      "instruction": "Show users who are active and age < 20.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age < 20;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age < 20;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 146,
+      "instruction": "Find products with price over 0 and under 50 and in stock.",
+      "expected": "SELECT * FROM products WHERE price > 0 AND price < 50 AND in_stock = 1;",
+      "generated": "SELECT * FROM products WHERE price > 0 AND price < 50 AND in_stock = TRUE;",
+      "diff_type": "order_difference"
+    },
+    {
+      "id": 148,
+      "instruction": "Show customers who are verified and country is 'Russia'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Russia';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND country = 'Russia';",
+      "diff_type": "order_difference"
+    }
+  ],
+  "order_and_bool_cases": [],
+  "exact_match_cases": [
+    {
+      "id": 9,
+      "instruction": "Show orders with total over 1000 or status is 'Shipped'.",
+      "expected": "SELECT * FROM orders WHERE total > 1000 OR status = 'Shipped';",
+      "generated": "SELECT * FROM orders WHERE total > 1000 OR status = 'Shipped';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 36,
+      "instruction": "List orders with total over 50 and under 150 that are 'Processing'.",
+      "expected": "SELECT * FROM orders WHERE total > 50 AND total < 150 AND status = 'Processing';",
+      "generated": "SELECT * FROM orders WHERE total > 50 AND total < 150 AND status = 'Processing';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 49,
+      "instruction": "Show orders with total exactly 100 or 200.",
+      "expected": "SELECT * FROM orders WHERE total = 100 OR total = 200;",
+      "generated": "SELECT * FROM orders WHERE total = 100 OR total = 200;",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 52,
+      "instruction": "Show users with name 'Aaron'.",
+      "expected": "SELECT * FROM users WHERE name = 'Aaron';",
+      "generated": "SELECT * FROM users WHERE name = 'Aaron';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 61,
+      "instruction": "Find customers with email 'support@company.com'.",
+      "expected": "SELECT * FROM customers WHERE email = 'support@company.com';",
+      "generated": "SELECT * FROM customers WHERE email = 'support@company.com';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 69,
+      "instruction": "Find products with price over 1000 or price under 10.",
+      "expected": "SELECT * FROM products WHERE price > 1000 OR price < 10;",
+      "generated": "SELECT * FROM products WHERE price > 1000 OR price < 10;",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 81,
+      "instruction": "Find employees with salary over 120000.",
+      "expected": "SELECT * FROM employees WHERE salary > 120000;",
+      "generated": "SELECT * FROM employees WHERE salary > 120000;",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 97,
+      "instruction": "List orders that are 'Pending'.",
+      "expected": "SELECT * FROM orders WHERE status = 'Pending';",
+      "generated": "SELECT * FROM orders WHERE status = 'Pending';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 103,
+      "instruction": "Show orders with total > 100 and status 'Pending'.",
+      "expected": "SELECT * FROM orders WHERE total > 100 AND status = 'Pending';",
+      "generated": "SELECT * FROM orders WHERE total > 100 AND status = 'Pending';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 109,
+      "instruction": "Show orders with total over 1000 or status is 'Cancelled'.",
+      "expected": "SELECT * FROM orders WHERE total > 1000 OR status = 'Cancelled';",
+      "generated": "SELECT * FROM orders WHERE total > 1000 OR status = 'Cancelled';",
+      "diff_type": "exact_match"
+    },
+    {
+      "id": 130,
+      "instruction": "Show orders with total < 50 and status is 'Cancelled'.",
+      "expected": "SELECT * FROM orders WHERE total < 50 AND status = 'Cancelled';",
+      "generated": "SELECT * FROM orders WHERE total < 50 AND status = 'Cancelled';",
+      "diff_type": "exact_match"
+    }
+  ],
+  "other_partial_cases": [
+    {
+      "id": 2,
+      "instruction": "List users who are either under 20 or inactive.",
+      "expected": "SELECT * FROM users WHERE age < 20 OR active = 0;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age < 20;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 3,
+      "instruction": "Find users named 'Alice Thompson' or 'Bob Richardson'.",
+      "expected": "SELECT * FROM users WHERE name = 'Alice Thompson' OR name = 'Bob Richardson';",
+      "generated": "SELECT * FROM users WHERE name = 'Alice Thompson'OR name = 'Bob Richardson';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 4,
+      "instruction": "Find products in 'Peripherals' that cost over 50 and are in stock.",
+      "expected": "SELECT * FROM products WHERE category = 'Peripherals' AND price > 50 AND in_stock = 1;",
+      "generated": "SELECT * FROM products WHERE category = 'Peripherals'AND price > 50 AND in_stock = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 6,
+      "instruction": "Find employees in 'Engineering' with salary over 100000.",
+      "expected": "SELECT * FROM employees WHERE department = 'Engineering' AND salary > 100000;",
+      "generated": "SELECT * FROM employees WHERE department = 'Engineering'AND salary > 100000;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 7,
+      "instruction": "List customers from 'USA' who are verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'USA' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND email = 'USA'AND country = 'USA';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 8,
+      "instruction": "Find tickets that are 'Open' and have 'Critical' priority.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND priority = 'Critical'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 11,
+      "instruction": "Get users with 'admin@example.com' email who are also active.",
+      "expected": "SELECT * FROM users WHERE email = 'admin@example.com' AND active = 1;",
+      "generated": "SELECT * FROM users WHERE email = 'admin@example.com'AND active = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 14,
+      "instruction": "Show tickets that are 'Closed' and assigned.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Closed' AND assigned = 1;",
+      "generated": "SELECT * FROM tickets WHERE status = 'Closed'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 15,
+      "instruction": "Find users aged over 20 and under 40 and active.",
+      "expected": "SELECT * FROM users WHERE age > 20 AND age < 40 AND active = 1;",
+      "generated": "SELECT * FROM users WHERE age > 20 AND active = TRUE AND active = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 17,
+      "instruction": "Find orders that are 'Pending' and total is less than 50.",
+      "expected": "SELECT * FROM orders WHERE status = 'Pending' AND total < 50;",
+      "generated": "SELECT * FROM orders WHERE status = 'Pending'AND total < 50;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 19,
+      "instruction": "Show customers from 'Canada' who are verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'Canada' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND email = 'Canada'AND country = 'Canada';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 20,
+      "instruction": "Find tickets with 'High' priority that are 'Open'.",
+      "expected": "SELECT * FROM tickets WHERE priority = 'High' AND status = 'Open';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND priority = 'High'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 22,
+      "instruction": "Get products that are not 'Peripherals' and cost less than 20.",
+      "expected": "SELECT * FROM products WHERE category != 'Peripherals' AND price < 20;",
+      "generated": "SELECT * FROM products WHERE category != 'Peripherals'AND price < 20 AND in_stock = FALSE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 23,
+      "instruction": "Find employees in 'Sales' with salary over 30000 and under 60000.",
+      "expected": "SELECT * FROM employees WHERE department = 'Sales' AND salary > 30000 AND salary < 60000;",
+      "generated": "SELECT * FROM employees WHERE department = 'Sales'AND salary > 30000 AND full_time = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 24,
+      "instruction": "List customers who are verified or country is 'USA'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 OR country = 'USA';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND (country = 'USA'OR country = 'USA');",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 25,
+      "instruction": "Find tickets with 'Low' priority that are not assigned.",
+      "expected": "SELECT * FROM tickets WHERE priority = 'Low' AND assigned = 0;",
+      "generated": "SELECT * FROM tickets WHERE status = 'active'AND priority != 'Low'AND assigned = FALSE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 26,
+      "instruction": "Show users who are inactive and have 'user@gmail.com' address.",
+      "expected": "SELECT * FROM users WHERE active = 0 AND email = 'user@gmail.com';",
+      "generated": "SELECT * FROM users WHERE active = FALSE AND email != 'user@gmail.com';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 27,
+      "instruction": "Find products in 'Audio' with price > 200 and in stock.",
+      "expected": "SELECT * FROM products WHERE category = 'Audio' AND price > 200 AND in_stock = 1;",
+      "generated": "SELECT * FROM products WHERE category = 'Audio'AND price > 200 AND in_stock = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 28,
+      "instruction": "List orders that are 'Shipped' and total is over 100.",
+      "expected": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 100;",
+      "generated": "SELECT * FROM orders WHERE status = 'Shipped'AND total > 100;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 29,
+      "instruction": "Find employees in 'Legal' or 'Compliance' departments.",
+      "expected": "SELECT * FROM employees WHERE department = 'Legal' OR department = 'Compliance';",
+      "generated": "SELECT * FROM employees WHERE department = 'Legal'OR department = 'Compliance';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 30,
+      "instruction": "Select customers who are not from 'USA' and are verified.",
+      "expected": "SELECT * FROM customers WHERE country != 'USA' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = FALSE AND email != 'USA'AND country != 'USA';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 31,
+      "instruction": "Find tickets that are 'Escalated' and are not assigned.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Escalated' AND assigned = 0;",
+      "generated": "SELECT * FROM tickets WHERE status = 'Escalated'AND assigned = FALSE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 32,
+      "instruction": "List users named 'John Doe' who are active.",
+      "expected": "SELECT * FROM users WHERE name = 'John Doe' AND active = 1;",
+      "generated": "SELECT * FROM users WHERE name = 'John Doe'AND active = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 37,
+      "instruction": "Find active users who are not from 'USA'.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND email = 'nonusa@example.com';",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND email != 'USA';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 38,
+      "instruction": "Select tickets that are 'Open' and not 'High' priority.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Open' AND priority != 'High';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND priority != 'High';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 39,
+      "instruction": "Find products in stock that are not in 'Peripherals' and price > 100.",
+      "expected": "SELECT * FROM products WHERE in_stock = 1 AND category != 'Peripherals' AND price > 100;",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND category != 'Peripherals'AND price > 100;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 40,
+      "instruction": "Show employees in 'HR' with salary > 60000.",
+      "expected": "SELECT * FROM employees WHERE department = 'HR' AND salary > 60000;",
+      "generated": "SELECT * FROM employees WHERE department = 'HR'AND salary > 60000;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 41,
+      "instruction": "Find active users who are exactly 25 years old.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND age = 25;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age >= 25;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 42,
+      "instruction": "List products in 'Cables' that are in stock and cost more than 5.",
+      "expected": "SELECT * FROM products WHERE category = 'Cables' AND in_stock = 1 AND price > 5;",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND category = 'Cables'AND price > 5;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 43,
+      "instruction": "Show orders that are not 'Cancelled' and have total > 200.",
+      "expected": "SELECT * FROM orders WHERE status != 'Cancelled' AND total > 200;",
+      "generated": "SELECT * FROM orders WHERE status != 'Cancelled'AND total > 200;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 45,
+      "instruction": "List tickets that are 'Open' with 'Critical' priority.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Critical';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND priority = 'Critical'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 46,
+      "instruction": "Show employees who are full time and not in 'Sales' with salary > 50000.",
+      "expected": "SELECT * FROM employees WHERE full_time = 1 AND department != 'Sales' AND salary > 50000;",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND department = 'Sales'AND salary > 50000;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 48,
+      "instruction": "List products that are 'Gaming' category or price > 500.",
+      "expected": "SELECT * FROM products WHERE category = 'Gaming' OR price > 500;",
+      "generated": "SELECT * FROM products WHERE category = 'Gaming'OR price > 500;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 53,
+      "instruction": "Find products that are not in stock and price is over 50 and under 100.",
+      "expected": "SELECT * FROM products WHERE in_stock = 0 AND price > 50 AND price < 100;",
+      "generated": "SELECT * FROM products WHERE in_stock = FALSE AND price < 50 AND price < 100;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 54,
+      "instruction": "List employees in 'IT' with salary > 80000 and not full time.",
+      "expected": "SELECT * FROM employees WHERE department = 'IT' AND salary > 80000 AND full_time = 0;",
+      "generated": "SELECT * FROM employees WHERE department = 'IT'AND salary > 80000 AND full_time = FALSE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 55,
+      "instruction": "Show customers from 'France' who are verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'France' AND verified = 1;",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND email = 'France'AND country = 'France';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 56,
+      "instruction": "Find tickets with 'Low' priority that are 'Resolved'.",
+      "expected": "SELECT * FROM tickets WHERE priority = 'Low' AND status = 'Resolved';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Resolved'AND priority = 'Low'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 57,
+      "instruction": "List active users who are not 'Alice'.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND name != 'Alice';",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND age != 9;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 58,
+      "instruction": "Show products in 'Office' with price < 30.",
+      "expected": "SELECT * FROM products WHERE category = 'Office' AND price < 30;",
+      "generated": "SELECT * FROM products WHERE category = 'Office'AND price < 30 AND in_stock = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 59,
+      "instruction": "Find orders that are 'Shipped' and total > 500.",
+      "expected": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 500;",
+      "generated": "SELECT * FROM orders WHERE status = 'Shipped'AND total > 500;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 62,
+      "instruction": "Show tickets that are not 'Closed' and priority is 'Critical'.",
+      "expected": "SELECT * FROM tickets WHERE status != 'Closed' AND priority = 'Critical';",
+      "generated": "SELECT * FROM tickets WHERE status != 'Closed'AND priority != 'Critical';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 65,
+      "instruction": "Show employees with salary over 50000 and under 70000 in 'Marketing'.",
+      "expected": "SELECT * FROM employees WHERE salary > 50000 AND salary < 70000 AND department = 'Marketing';",
+      "generated": "SELECT * FROM employees WHERE full_time = TRUE AND salary > 50000 AND department = 'Marketing'AND salary < 70000;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 67,
+      "instruction": "List tickets that are 'Open' and priority is 'Low'.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Open' AND priority = 'Low';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND priority = 'Low';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 68,
+      "instruction": "Show users who are active and have 'example' email and age < 30.",
+      "expected": "SELECT * FROM users WHERE active = 1 AND email = 'example' AND age < 30;",
+      "generated": "SELECT * FROM users WHERE active = TRUE AND email = 'example'AND age < 30;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 70,
+      "instruction": "List orders with status 'Shipped' and total > 100.",
+      "expected": "SELECT * FROM orders WHERE status = 'Shipped' AND total > 100;",
+      "generated": "SELECT * FROM orders WHERE status = 'Shipped'AND total > 100;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 71,
+      "instruction": "Show employees who are not in 'Management' and earn over 100000.",
+      "expected": "SELECT * FROM employees WHERE department != 'Management' AND salary > 100000;",
+      "generated": "SELECT * FROM employees WHERE department = 'Management'AND full_time = FALSE AND salary > 100000;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 73,
+      "instruction": "List tickets that are 'In Progress' and assigned.",
+      "expected": "SELECT * FROM tickets WHERE status = 'In Progress' AND assigned = 1;",
+      "generated": "SELECT * FROM tickets WHERE status = 'In Progress'AND assigned = TRUE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 78,
+      "instruction": "Find tickets that are 'Open' and not assigned and priority is 'Critical'.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Open' AND assigned = 0 AND priority = 'Critical';",
+      "generated": "SELECT * FROM tickets WHERE status = 'Open'AND assigned = FALSE AND priority = 'Critical';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 80,
+      "instruction": "Show products in 'Audio' that are not in stock and cost more than 50.",
+      "expected": "SELECT * FROM products WHERE category = 'Audio' AND in_stock = 0 AND price > 50;",
+      "generated": "SELECT * FROM products WHERE in_stock = FALSE AND category = 'Audio'AND price > 50;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 83,
+      "instruction": "Show tickets that are 'Resolved'.",
+      "expected": "SELECT * FROM tickets WHERE status = 'Resolved';",
+      "generated": "SELECT * FROM tickets WHERE assigned = TRUE AND status = 'Resolved';",
+      "diff_type": "different_conditions"
+    }
+  ],
+  "failed_cases": [
+    {
+      "id": 5,
+      "instruction": "Show products that are in 'Audio' or 'Video' categories.",
+      "expected": "SELECT * FROM products WHERE category = 'Audio' OR category = 'Video';",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND (category = 'Audio'OR category = 'Video');",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 13,
+      "instruction": "List verified customers from 'Japan' or 'Germany'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' OR country = 'Germany';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND (email = 'Japan'OR email = 'Germany');",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 35,
+      "instruction": "Find customers from 'Spain' or 'Italy' who are not verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'Spain' OR country = 'Italy' AND verified = 0;",
+      "generated": "SELECT * FROM customers WHERE email = 'Spain'OR email = 'Italy'AND verified = FALSE;",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 50,
+      "instruction": "Find verified customers from 'UK' or 'Ireland'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'UK' OR country = 'Ireland';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND (email = 'UK'OR email = 'Ireland');",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 66,
+      "instruction": "Find verified customers from 'Japan' with name 'Yuki'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' AND name = 'Yuki';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND email = 'Yuki'AND country = 'Japan';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 75,
+      "instruction": "Find products in 'Networking' that are in stock or cost > 200.",
+      "expected": "SELECT * FROM products WHERE category = 'Networking' AND in_stock = 1 OR price > 200;",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND (category = 'Networking'OR category = 'cost') OR (category = 'Networking'OR category = 'cost');",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 147,
+      "instruction": "List employees in 'Management' who are not named 'Bruce Wayne'.",
+      "expected": "SELECT * FROM employees WHERE department = 'Management' AND name != 'Bruce Wayne';",
+      "generated": "SELECT * FROM employees WHERE name != 'Bruce Wayne'AND department != 'Management';",
+      "diff_type": "different_conditions"
+    },
+    {
+      "id": 155,
+      "instruction": "Add a new 'Critical' ticket that is currently 'Open'.",
+      "expected": "INSERT INTO tickets (status, priority, assigned) VALUES ('Open', 'Critical', 0);",
+      "generated": "INSERT INTO tickets (id, status, priority, assigned) VALUES (1, 'Critical', 'Open', TRUE);",
+      "diff_type": "not_select"
+    },
+    {
+      "id": 199,
+      "instruction": "Add a 'Critical' priority ticket currently 'Escalated'.",
+      "expected": "INSERT INTO tickets (status, priority, assigned) VALUES ('Escalated', 'Critical', 1);",
+      "generated": "INSERT INTO tickets (status, priority, assigned) VALUES ('Critical', 'Escalated', TRUE);",
+      "diff_type": "not_select"
+    }
+  ]
+}

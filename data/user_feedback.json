@@ -1,0 +1,154 @@
+[
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT name FROM users;",
+    "feedback_type": "edited_executed",
+    "schema": "orders(id, user_id, product_id, quantity, total, status) | products(id, name, price, category, in_stock) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T09:30:20.409838"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock = FALSE AND category = 'Audio'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:57:58.400500"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock = FALSE AND category = 'Audio' AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:02.292672"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock = TRUE AND category = 'Video' AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:43.630446"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock = TRUE AND category = 'Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:47.202455"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock = TRUE AND category = 'Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:47.698155"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category = 'Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:51.194951"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE ANDcategory = 'Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:53.947870"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category = 'Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:58:56.010697"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category='Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:00.018930"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHEREin_stock =TRUE AND category='Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:02.807548"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category='Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:05.051041"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category='Video'AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:08.822423"
+  },
+  {
+    "question": "show users",
+    "generated_sql": "SELECT * FROM users;",
+    "sql": "SELECT * FROM products WHERE in_stock =TRUE AND category='Video' AND price > 50;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:11.796605"
+  },
+  {
+    "question": "Show employees who are not in 'Management' and earn over 100000.",
+    "generated_sql": "SELECT * FROM employees WHERE department = 'Management'AND full_time = FALSE AND salary > 100000;",
+    "sql": "SELECT * FROM employees WHERE department = 'Management'AND full_time = FALSE ND salary > 100000;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary, full_time) | orders(id, total, status) | products(id, name, price, category, in_stock) | tickets(id, status, priority, assigned) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T10:59:57.745099"
+  },
+  {
+    "question": "Show employees who are in 'Management' and salary between 0 and 100000.",
+    "generated_sql": "SELECT * FROM employees WHERE department = 'Management'AND salary >= 0 AND salary <= 100000;",
+    "sql": "SELECT * FROM employees WHERE salary >= 0 AND salary <= 100000;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary) | orders(id, total, status) | products(id, name, price, category, in_stock) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T11:42:06.767914"
+  },
+  {
+    "question": "Show employees who are in 'Management' and salary between 0 and 100000.",
+    "generated_sql": "SELECT * FROM employees WHERE department = 'Management'AND salary >= 0 AND salary <= 100000;",
+    "sql": "SELECT * FROM employees WHERE salary >= 0 AND salary <= 100000;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary) | orders(id, total, status) | products(id, name, price, category, in_stock) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T11:42:58.051640"
+  },
+  {
+    "question": "Show employees who are in 'Management' and salary between 0 and 100000.",
+    "generated_sql": "SELECT * FROM employees WHERE department = 'Management'AND salary >= 0 AND salary <= 100000;",
+    "sql": "SELECT * FROM employees WHERE salary >= 0 AND salary <= 100000;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary) | orders(id, total, status) | products(id, name, price, category, in_stock) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T11:42:59.776750"
+  },
+  {
+    "question": "Show employees who are in 'Management' and salary between 0 and 100000.",
+    "generated_sql": "SELECT * FROM employees WHERE department = 'Management'AND salary >= 0 AND salary <= 100000;",
+    "sql": "SELECT * FROM employees WHERE salary >= 0 AND salary <= 100000;",
+    "feedback_type": "edited_executed",
+    "schema": "customers(id, name, email, country, verified) | employees(id, name, department, salary) | orders(id, total, status) | products(id, name, price, category, in_stock) | users(id, name, email, age, active)",
+    "timestamp": "2026-01-15T11:43:00.286481"
+  }
+]

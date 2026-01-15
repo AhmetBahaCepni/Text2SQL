@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-01-15T10:49:04.159394",
+  "summary": {
+    "exact_match": 11,
+    "partial_match": 180,
+    "failed": 9,
+    "total": 200
+  },
+  "accuracy_exact": 5.5,
+  "accuracy_combined": 95.5,
+  "failures": [
+    {
+      "id": 5,
+      "instruction": "Show products that are in 'Audio' or 'Video' categories.",
+      "expected": "SELECT * FROM products WHERE category = 'Audio' OR category = 'Video';",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND (category = 'Audio'OR category = 'Video');"
+    },
+    {
+      "id": 13,
+      "instruction": "List verified customers from 'Japan' or 'Germany'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' OR country = 'Germany';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND (email = 'Japan'OR email = 'Germany');"
+    },
+    {
+      "id": 35,
+      "instruction": "Find customers from 'Spain' or 'Italy' who are not verified.",
+      "expected": "SELECT * FROM customers WHERE country = 'Spain' OR country = 'Italy' AND verified = 0;",
+      "generated": "SELECT * FROM customers WHERE email = 'Spain'OR email = 'Italy'AND verified = FALSE;"
+    },
+    {
+      "id": 50,
+      "instruction": "Find verified customers from 'UK' or 'Ireland'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'UK' OR country = 'Ireland';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND (email = 'UK'OR email = 'Ireland');"
+    },
+    {
+      "id": 66,
+      "instruction": "Find verified customers from 'Japan' with name 'Yuki'.",
+      "expected": "SELECT * FROM customers WHERE verified = 1 AND country = 'Japan' AND name = 'Yuki';",
+      "generated": "SELECT * FROM customers WHERE verified = TRUE AND email = 'Yuki'AND country = 'Japan';"
+    },
+    {
+      "id": 75,
+      "instruction": "Find products in 'Networking' that are in stock or cost > 200.",
+      "expected": "SELECT * FROM products WHERE category = 'Networking' AND in_stock = 1 OR price > 200;",
+      "generated": "SELECT * FROM products WHERE in_stock = TRUE AND (category = 'Networking'OR category = 'cost') OR (category = 'Networking'OR category = 'cost');"
+    },
+    {
+      "id": 147,
+      "instruction": "List employees in 'Management' who are not named 'Bruce Wayne'.",
+      "expected": "SELECT * FROM employees WHERE department = 'Management' AND name != 'Bruce Wayne';",
+      "generated": "SELECT * FROM employees WHERE name != 'Bruce Wayne'AND department != 'Management';"
+    },
+    {
+      "id": 155,
+      "instruction": "Add a new 'Critical' ticket that is currently 'Open'.",
+      "expected": "INSERT INTO tickets (status, priority, assigned) VALUES ('Open', 'Critical', 0);",
+      "generated": "INSERT INTO tickets (id, status, priority, assigned) VALUES (1, 'Critical', 'Open', TRUE);"
+    },
+    {
+      "id": 199,
+      "instruction": "Add a 'Critical' priority ticket currently 'Escalated'.",
+      "expected": "INSERT INTO tickets (status, priority, assigned) VALUES ('Escalated', 'Critical', 1);",
+      "generated": "INSERT INTO tickets (status, priority, assigned) VALUES ('Critical', 'Escalated', TRUE);"
+    }
+  ]
+}

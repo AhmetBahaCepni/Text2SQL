@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP2SQL - Natural Language to SQL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        .sql-keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .sql-string {
+            color: #ce9178;
+        }
+
+        .sql-number {
+            color: #b5cea8;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const API_BASE = 'http://localhost:8000/api';
+
+        function App() {
+            const [connectionString, setConnectionString] = useState('sqlite:///sample.db');
+            const [sessionId, setSessionId] = useState(null);
+            const [tables, setTables] = useState([]);
+            const [schema, setSchema] = useState(null);
+            const [query, setQuery] = useState('');
+            const [generatedSQL, setGeneratedSQL] = useState(null);
+            const [originalSQL, setOriginalSQL] = useState(null);
+            const [editMode, setEditMode] = useState(false);
+            const [results, setResults] = useState(null);
+            const [loading, setLoading] = useState(false);
+            const [error, setError] = useState(null);
+            const [status, setStatus] = useState('disconnected');
+            const [history, setHistory] = useState([]);
+            const [feedbackMessage, setFeedbackMessage] = useState(null);
+
+            const connect = async () => {
+                setLoading(true);
+                setError(null);
+                try {
+                    const response = await fetch(`${API_BASE}/connect`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ connection_string: connectionString })
+                    });
+
+                    if (!response.ok) throw new Error('Connection failed');
+
+                    const data = await response.json();
+                    setSessionId(data.session_id);
+                    setTables(data.tables);
+                    setStatus('connected');
+
+                    const schemaRes = await fetch(`${API_BASE}/schema/${data.session_id}`);
+                    const schemaData = await schemaRes.json();
+                    setSchema(schemaData);
+                } catch (e) {
+                    setError(e.message);
+                    setStatus('error');
+                }
+                setLoading(false);
+            };
+
+            const generateSQL = async () => {
+                if (!sessionId || !query) return;
+
+                setLoading(true);
+                setError(null);
+                setResults(null);
+
+                try {
+                    const response = await fetch(`${API_BASE}/query`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ session_id: sessionId, query })
+                    });
+
+                    if (!response.ok) throw new Error('Query generation failed');
+
+                    const data = await response.json();
+                    setGeneratedSQL(data.sql);
+                    setOriginalSQL(data.sql);
+                    setEditMode(false);
+
+                    // Add to history
+                    const newEntry = {
+                        id: Date.now(),
+                        query: query,
+                        sql: data.sql,
+                        timestamp: new Date().toLocaleTimeString()
+                    };
+                    setHistory(prev => [newEntry, ...prev].slice(0, 10));
+                } catch (e) {
+                    setError(e.message);
+                }
+                setLoading(false);
+            };
+
+            const executeSQL = async () => {
+                if (!sessionId || !generatedSQL) return;
+
+                setLoading(true);
+                setError(null);
+
+                try {
+                    const response = await fetch(`${API_BASE}/execute`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            session_id: sessionId,
+                            sql: generatedSQL,
+                            approved: true
+                        })
+                    });
+
+                    if (!response.ok) throw new Error('Execution failed');
+
+                    const data = await response.json();
+                    setResults(data);
+                } catch (e) {
+                    setError(e.message);
+                }
+                setLoading(false);
+            };
+
+            const cancel = async () => {
+                if (originalSQL && generatedSQL !== originalSQL) {
+                    await saveFeedback('rejected_edited');
+                } else if (originalSQL) {
+                    await saveFeedback('rejected');
+                }
+                setGeneratedSQL(null);
+                setOriginalSQL(null);
+                setEditMode(false);
+            };
+
+            const saveFeedback = async (feedbackType) => {
+                try {
+                    const response = await fetch(`${API_BASE}/feedback`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            original_query: query,
+                            generated_sql: originalSQL || generatedSQL,
+                            corrected_sql: generatedSQL,
+                            feedback_type: feedbackType,
+                            schema_summary: schema?.summary || ''
+                        })
+                    });
+                    const data = await response.json();
+                    setFeedbackMessage(data.message);
+                    setTimeout(() => setFeedbackMessage(null), 3000);
+                } catch (e) {
+                    console.error('Failed to save feedback:', e);
+                }
+            };
+
+            const toggleEdit = () => {
+                setEditMode(!editMode);
+            };
+
+            const highlightSQL = (sql) => {
+                if (!sql) return '';
+                return sql
+                    .replace(/\b(SELECT|FROM|WHERE|INSERT|INTO|VALUES|AND|OR|ORDER BY|GROUP BY|LIMIT|JOIN|ON|AS|DISTINCT|COUNT|SUM|AVG|MAX|MIN)\b/gi, '<span class="sql-keyword">$1</span>')
+                    .replace(/'([^']*)'/g, '<span class="sql-string">\'$1\'</span>')
+                    .replace(/\b(\d+)\b/g, '<span class="sql-number">$1</span>');
+            };
+
+            return (
+                <div className="flex flex-col h-screen bg-gray-900 text-white overflow-hidden">
+                    {/* Header */}
+                    <header className="bg-gray-800 border-b border-gray-700 p-4 text-center shrink-0 z-10">
+                        <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent break-words">
+                            NATURAL LANGUAGE INTERFACE FOR STRUCTURED DATA MANAGEMENT
+                        </h1>
+                        <p className="text-xs text-gray-400 mt-1 font-light italic">created by Ahmet Baha Çepni</p>
+                    </header>
+
+                    <div className="flex flex-1 overflow-hidden">
+                        {/* LEFT SIDEBAR: History */}
+                        <aside className="w-80 bg-gray-800 border-r border-gray-700 flex flex-col shrink-0 hidden md:flex">
+                            <div className="p-4 border-b border-gray-700">
+                                <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    History
+                                </h2>
+                            </div>
+                            <div className="flex-1 overflow-y-auto p-2 space-y-2">
+                                {history.length === 0 ? (
+                                    <p className="text-xs text-gray-500 p-2 text-center">No queries yet.</p>
+                                ) : (
+                                    history.map(item => (
+                                        <div
+                                            key={item.id}
+                                            onClick={() => {
+                                                setQuery(item.query);
+                                                setGeneratedSQL(item.sql);
+                                                setResults(null);
+                                            }}
+                                            className="p-4 bg-gray-700/30 hover:bg-gray-700 rounded-lg cursor-pointer transition text-sm group border border-transparent hover:border-gray-600"
+                                        >
+                                            <div className="flex justify-between text-gray-400 mb-2">
+                                                <span className="text-xs">{item.timestamp}</span>
+                                            </div>
+                                            <p className="truncate font-medium text-gray-300" title={item.query}>{item.query}</p>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </aside>
+
+                        {/* CENTER: Main Content */}
+                        <main className="flex-1 flex flex-col overflow-y-auto p-4 md:p-6 relative">
+                            <div className="max-w-4xl mx-auto w-full space-y-6 pb-20">
+
+                                {/* Connection & Status */}
+                                <section className="bg-gray-800 rounded-xl p-4 md:p-6 border border-gray-700 shadow-lg">
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h2 className="text-lg font-semibold flex items-center gap-2">
+                                            <span className={`w-2.5 h-2.5 rounded-full ${status === 'connected' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]' : status === 'error' ? 'bg-red-500' : 'bg-gray-500'}`}></span>
+                                            Database Connection
+                                        </h2>
+                                        {status === 'connected' && (
+                                            <span className="text-xs bg-green-500/10 text-green-400 px-2 py-1 rounded border border-green-500/20">Active</span>
+                                        )}
+                                    </div>
+                                    <div className="flex gap-2">
+                                        <input
+                                            type="text"
+                                            value={connectionString}
+                                            onChange={(e) => setConnectionString(e.target.value)}
+                                            placeholder="sqlite:///database.db"
+                                            className="flex-1 bg-gray-900/50 border border-gray-600 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+                                        />
+                                        <button
+                                            onClick={connect}
+                                            disabled={loading}
+                                            className="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-blue-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        >
+                                            {loading ? '...' : 'Connect'}
+                                        </button>
+                                    </div>
+
+                                    {tables.length > 0 && (
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {tables.map(table => (
+                                                <span key={table} className="bg-gray-700/50 border border-gray-600 px-2 py-1 rounded text-xs text-gray-300">
+                                                    {table}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </section>
+
+                                {/* Query Input Area */}
+                                {sessionId && (
+                                    <section className="bg-gray-800 rounded-xl p-1 shadow-lg border border-gray-700">
+                                        <div className="relative">
+                                            <input
+                                                type="text"
+                                                value={query}
+                                                onChange={(e) => setQuery(e.target.value)}
+                                                placeholder="Ask your data a question..."
+                                                className="w-full bg-gray-900/50 text-white px-6 py-4 rounded-lg focus:outline-none pr-32 text-lg placeholder-gray-500"
+                                                onKeyPress={(e) => e.key === 'Enter' && generateSQL()}
+                                            />
+                                            <button
+                                                onClick={generateSQL}
+                                                disabled={loading || !query}
+                                                className="absolute right-2 top-2 bottom-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-6 rounded-md font-semibold transition shadow-lg disabled:opacity-50"
+                                            >
+                                                Generate
+                                            </button>
+                                        </div>
+                                    </section>
+                                )}
+
+                                {/* SQL Preview & Actions */}
+                                {generatedSQL && (
+                                    <section className="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 shadow-xl animation-fade-in">
+                                        <div className="bg-gray-900/50 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
+                                            <span className="text-xs font-mono text-gray-400">
+                                                {editMode ? 'EDIT SQL' : 'GENERATED SQL'}
+                                                {originalSQL && generatedSQL !== originalSQL && (
+                                                    <span className="ml-2 text-yellow-400">(modified)</span>
+                                                )}
+                                            </span>
+                                            <button onClick={() => { setGeneratedSQL(null); setOriginalSQL(null); setEditMode(false); }} className="text-gray-400 hover:text-white text-xs">Clear</button>
+                                        </div>
+
+                                        {editMode ? (
+                                            <textarea
+                                                value={generatedSQL}
+                                                onChange={(e) => setGeneratedSQL(e.target.value)}
+                                                className="w-full bg-[#1e1e1e] p-6 font-mono text-sm leading-relaxed text-white border-none outline-none resize-none min-h-[120px]"
+                                                spellCheck="false"
+                                            />
+                                        ) : (
+                                            <div
+                                                className="bg-[#1e1e1e] p-6 overflow-x-auto font-mono text-sm leading-relaxed"
+                                                dangerouslySetInnerHTML={{ __html: highlightSQL(generatedSQL) }}
+                                            />
+                                        )}
+
+                                        {generatedSQL.toUpperCase().trim().startsWith('INSERT') && (
+                                            <div className="bg-yellow-500/10 border-t border-yellow-500/20 px-6 py-3">
+                                                <p className="text-yellow-200 text-xs flex items-center gap-2">
+                                                    ⚠️ <span className="font-semibold">Modification Warning:</span> This operation will modify the database.
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {feedbackMessage && (
+                                            <div className="bg-blue-500/10 border-t border-blue-500/20 px-6 py-3">
+                                                <p className="text-blue-200 text-xs">✓ {feedbackMessage}</p>
+                                            </div>
+                                        )}
+
+                                        <div className="bg-gray-800 border-t border-gray-700 p-4 flex gap-3 justify-end">
+                                            <button
+                                                onClick={cancel}
+                                                className="bg-red-600/10 hover:bg-red-600/20 hover:text-red-400 text-red-500 border border-red-600/30 px-6 py-2.5 rounded-lg font-semibold transition flex items-center gap-2"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                                Reject
+                                            </button>
+                                            <button
+                                                onClick={toggleEdit}
+                                                className={`${editMode ? 'bg-yellow-600 hover:bg-yellow-500' : 'bg-gray-600 hover:bg-gray-500'} text-white px-6 py-2.5 rounded-lg font-semibold transition flex items-center gap-2`}
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                {editMode ? 'Done Editing' : 'Edit'}
+                                            </button>
+                                            <button
+                                                onClick={async () => {
+                                                    if (originalSQL && generatedSQL !== originalSQL) {
+                                                        await saveFeedback('edited_executed');
+                                                    }
+                                                    executeSQL();
+                                                }}
+                                                disabled={loading}
+                                                className="bg-green-600 hover:bg-green-500 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg shadow-green-900/20 transition flex items-center gap-2 disabled:opacity-50"
+                                            >
+                                                <span>Execute Query</span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </section>
+                                )}
+
+                                {/* Results View */}
+                                {results && (
+                                    <section className="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 shadow-xl">
+                                        {/* Success Message for INSERT/UPDATE */}
+                                        {results.status === 'success' && !results.data && (
+                                            <div className="p-12 text-center">
+                                                <div className="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                </div>
+                                                <h3 className="text-xl font-bold text-white mb-2">Execution Successful</h3>
+                                                <p className="text-gray-400">The operation completed successfully.</p>
+                                                <div className="mt-4 inline-block bg-gray-900/50 px-4 py-2 rounded-lg border border-gray-700">
+                                                    <span className="text-sm font-mono text-gray-300">Rows affected: {results.rows_affected}</span>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {/* Empty Result for SELECT */}
+                                        {results.status === 'success' && Array.isArray(results.data) && results.data.length === 0 && (
+                                            <div className="p-12 text-center">
+                                                <div className="w-16 h-16 bg-gray-700 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                                    </svg>
+                                                </div>
+                                                <h3 className="text-lg font-semibold text-white mb-1">No Results Found</h3>
+                                                <p className="text-sm text-gray-500">Your query executed but returned no data points.</p>
+                                            </div>
+                                        )}
+
+                                        {/* Data Table */}
+                                        {results.data && results.data.length > 0 && (
+                                            <>
+                                                <div className="px-6 py-4 border-b border-gray-700 flex justify-between items-center bg-gray-900/30">
+                                                    <h3 className="font-semibold text-gray-200">Result Data <span className="text-gray-500 text-sm font-normal ml-2">({results.data.length} rows)</span></h3>
+                                                    <button
+                                                        onClick={() => {
+                                                            const csv = [results.columns.join(','), ...results.data.map(row => results.columns.map(c => row[c]).join(','))].join('\n');
+                                                            const blob = new Blob([csv], { type: 'text/csv' });
+                                                            const url = URL.createObjectURL(blob);
+                                                            const a = document.createElement('a');
+                                                            a.href = url;
+                                                            a.download = 'results.csv';
+                                                            a.click();
+                                                        }}
+                                                        className="text-sm bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded transition text-gray-200"
+                                                    >
+                                                        Download CSV
+                                                    </button>
+                                                </div>
+                                                <div className="overflow-x-auto">
+                                                    <table className="w-full text-sm text-left">
+                                                        <thead className="text-xs text-gray-400 uppercase bg-gray-900/50">
+                                                            <tr>
+                                                                {results.columns.map(col => (
+                                                                    <th key={col} className="px-6 py-3 font-medium tracking-wider whitespace-nowrap">
+                                                                        {col}
+                                                                    </th>
+                                                                ))}
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody className="divide-y divide-gray-700/50">
+                                                            {results.data.map((row, i) => (
+                                                                <tr key={i} className="hover:bg-gray-700/30 transition-colors">
+                                                                    {results.columns.map(col => (
+                                                                        <td key={col} className="px-6 py-4 whitespace-nowrap text-gray-300">
+                                                                            {String(row[col])}
+                                                                        </td>
+                                                                    ))}
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </>
+                                        )}
+                                    </section>
+                                )}
+
+                                {/* Error Display */}
+                                {error && (
+                                    <div className="bg-red-500/10 border border-red-500/50 text-red-200 p-4 rounded-xl flex items-start gap-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 shrink-0 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <div>
+                                            <h3 className="font-bold text-red-400 text-sm">Error Occurred</h3>
+                                            <p className="text-sm mt-1 opacity-90">{error}</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </main>
+
+                        {/* RIGHT SIDEBAR: Schema */}
+                        <aside className="w-80 bg-gray-800 border-l border-gray-700 flex flex-col shrink-0 hidden xl:flex">
+                            <div className="p-4 border-b border-gray-700 bg-gray-800 z-10">
+                                <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                    </svg>
+                                    Database Schema
+                                </h2>
+                            </div>
+                            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                                {schema ? (
+                                    Object.entries(schema.tables).map(([tableName, tableInfo]) => (
+                                        <div key={tableName} className="bg-gray-900/50 rounded-lg border border-gray-700 overflow-hidden">
+                                            <div className="px-3 py-2 bg-gray-700/50 border-b border-gray-700 flex justify-between items-center">
+                                                <h3 className="font-bold text-blue-400 text-sm">{tableName}</h3>
+                                                <span className="text-[10px] text-gray-500 bg-gray-800 px-1.5 py-0.5 rounded border border-gray-700">{tableInfo.columns.length} cols</span>
+                                            </div>
+                                            <ul className="p-3 space-y-2">
+                                                {tableInfo.column_types ? (
+                                                    tableInfo.column_types.map(colDef => (
+                                                        <li key={colDef.name} className="flex justify-between items-start text-xs group">
+                                                            <span className={`font-medium flex items-center gap-1.5 ${colDef.name === tableInfo.primary_key ? 'text-yellow-500' : 'text-gray-300'}`}>
+                                                                {colDef.name === tableInfo.primary_key && (
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                                                        <path fillRule="evenodd" d="M18 8a6 6 0 20-12 0 6 6 0 0012 0zm-6-2a2 2 0 110-4 2 2 0 010 4zM8 8a4 4 0 100 8h2a2 2 0 002-2H8V8z" clipRule="evenodd" />
+                                                                    </svg>
+                                                                )}
+                                                                {colDef.name}
+                                                            </span>
+                                                            <span className="text-[10px] font-mono text-gray-500 bg-gray-800 px-1.5 py-0.5 rounded group-hover:bg-gray-700 transition-colors">
+                                                                {colDef.type}
+                                                            </span>
+                                                        </li>
+                                                    ))
+                                                ) : (
+                                                    tableInfo.columns.map(col => (
+                                                        <li key={col} className={`text-xs ${col === tableInfo.primary_key ? 'text-yellow-500 font-bold' : 'text-gray-400'}`}>
+                                                            {col}
+                                                        </li>
+                                                    ))
+                                                )}
+                                            </ul>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-center p-8 text-gray-500 text-xs">
+                                        <p>Connect to a database to view schema.</p>
+                                    </div>
+                                )}
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+
+</html>
